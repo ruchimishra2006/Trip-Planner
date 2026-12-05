@@ -10,7 +10,7 @@ const wrapAsync = require("./utils/wrapAsync.js");
 const{listingSchema} = require("./schema.js");
 const { error } = require("console");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/projectfirst";
+const MONGO_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/projectfirst";
 main()
   .then(() => {
     console.log("connected to Db");
@@ -139,6 +139,7 @@ app.use((err, req, res, next) => {
   res.status(statusCode).render("error.ejs", { statusCode, message });
 });
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+  console.log("Server is listening on port " + port);
 });
