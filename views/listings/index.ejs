@@ -1,0 +1,88 @@
+ <% layout("/layouts/boilerplate") %>
+
+<style>
+  .listing-grid {
+    display: grid;
+    grid-template-columns: 1fr;          /* small: 1 card */
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .listing-grid {
+      grid-template-columns: repeat(2, 1fr);   /* medium: 2 cards */
+    }
+  }
+
+  @media (min-width: 992px) {
+    .listing-grid {
+      grid-template-columns: repeat(3, 1fr);   /* large: 3 cards */
+    }
+  }
+
+  .listing-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .listing-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .listing-info {
+    padding: 0.75rem 1rem;
+  }
+
+  .listing-info h5 {
+    margin: 0 0 0.25rem;
+  }
+
+  .listing-info p {
+    margin: 0;
+  }
+</style>
+
+<h3 class="mb-4">Trip Planner</h3>
+
+<div class="listing-grid">
+  <% for (let listing of allListings) { %>
+    <a href="/listings/<%= listing._id %>" class="listing-card">
+      <img src="<%= listing.image?.url %>" alt="<%= listing.title %>">
+      <div class="listing-info">
+        <h5><%= listing.title %></h5>
+        <p>₹<%= listing.price.toLocaleString("en-IN") %> / night</p>
+      </div>
+    </a>
+  <% } %>
+</div>
+ 
+ 
+ <!-- <% layout("/layouts/boilerplate") %> -->
+
+
+    <!-- <h3>Trip Planner</h3>
+    <form method="GET" action="/listings/new">
+      <button>Create New Listing</button>
+    </form> 
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1">
+<% for(let listing of allListings) { %>
+    <div class="card col " style="width: 20rem">
+  <div class="card-body">
+    <img src="<%= listing.image.url %>" class="card-img" alt="listing_image">
+    <h5 class="mt-2 mb-0"></h5>
+    <p class="card-text fg-2"><%= listing.title %>
+    <br> ₹<%= listing.price.toLocaleString("en-IN") %> / Per-Night
+     </p>
+   
+  </div>
+</div>
+ <% } %>
+    </div> -->
+    
+    
