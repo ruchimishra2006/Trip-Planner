@@ -39,7 +39,7 @@ const validateListing = (req, res, next) => {
    
    if(error){
     let errMsg = error.details.map((el) => el.message).join(",");
-    throw new ExpressError(400, result.error);
+    throw new ExpressError(400, errMsg);
    }else{
     next();
    }
@@ -65,12 +65,11 @@ app.get("/listings/:id", wrapAsync(async (req, res) => {
 }));
 
 // Create Route
-app.post("/listings", Listing.validateListing, wrapAsync(async (req, res) => {
-   
+app.post("/listings", validateListing, wrapAsync(async (req, res) => {
   // if(!req.body.listing){
   //   throw new ExpressError(400,"send valid data for listings")
   // }
-  const newListing = new Listing(createfrom);
+ const newListing = new Listing(req.body.listing);
   // if(!newListing.title){
   //   throw new ExpressError(400, "title is missing!")
   // }
